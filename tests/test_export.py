@@ -436,6 +436,14 @@ def test_pydantic_evals(records, tmp_path):
     assert not list(target.glob("eval_dataset.json"))
 
 
+def test_serum_battery_needs_eval_records(records, tmp_path):
+    with pytest.raises(ExportError, match="evaluation data only"):
+        export(records, "serum-battery", tmp_path / "t", split="train")
+    train_only = [dataclasses.replace(r, split="train") for r in records]
+    with pytest.raises(ExportError, match="evaluation data only"):
+        export(train_only, "serum-battery", tmp_path / "a", split="all")
+
+
 # ------------------------------------------------------------ preferences
 
 

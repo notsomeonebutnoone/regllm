@@ -30,6 +30,7 @@ All notable changes to this project are recorded here.
 
 ### Fixed
 
+- export --to serum-battery says it needs eval records when there are none, as mlflow and pydantic-evals do (#331).
 - Errors in a `.jsonl` provision file read by `regllm build` name the file and line number (#139).
 - Errors in a JSON crosswalk file name the link (links[N]) they are about (#329).
 - Offline eCFR reads report every `--select` with no matching section in the saved files (#314).
